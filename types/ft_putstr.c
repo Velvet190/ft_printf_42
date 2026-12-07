@@ -6,7 +6,7 @@
 /*   By: vlaval-a <vlaval-a@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 18:18:47 by vlaval-a          #+#    #+#             */
-/*   Updated: 2026/11/27 20:38:04 by vlaval-a         ###   ########.fr       */
+/*   Updated: 2026/12/07 14:35:42 by vlaval-a         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,8 @@ int	ft_putstr(char *s)
 	{
 		while (strnull[i])
 		{
-			write(1, &strnull[i], 1);
+			if (ft_putchar(strnull[i]) == -1)
+				return (-1);
 			i++;
 		}
 		return (i);
