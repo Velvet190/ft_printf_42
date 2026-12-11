@@ -15,36 +15,28 @@
 
 static int	print_unknown(char c)
 {
-	int	len;
-
-	len = 0;
-	len += ft_putchar('%');
-	len += ft_putchar(c);
-	return (len);
+	if (ft_putchar('%') == -1 || ft_putchar(c) == -1)
+		return (-1);
+	return (2);
 }
 
 int	arg_print(char c, va_list args)
 {
-	int	len;
-
-	len = 0;
 	if (!check_conv(c))
 		return (print_unknown(c));
 	if (c == 'c')
-		len += ft_putchar((char)va_arg(args, int));
-	else if (c == 's')
-		len += ft_putstr(va_arg(args, char *));
-	else if (c == 'p')
-		len += ft_adrprt(va_arg(args, void *));
-	else if (c == 'd' || c == 'i')
-		len += ft_itoa_signd(va_arg(args, int), 10);
-	else if (c == 'u')
-		len += ft_itoa_unsignd(va_arg(args, unsigned int), 10);
-	else if (c == 'x')
-		len += ft_itoa_unsignd(va_arg(args, unsigned int), 16);
-	else if (c == 'X')
-		len += ft_itoa_unsigndmajx(va_arg(args, unsigned int), 16);
-	else if (c == '%')
-		len += ft_putchar('%');
-	return (len);
+		return (ft_putchar((char)va_arg(args, int)));
+	if (c == 's')
+		return (ft_putstr(va_arg(args, char *)));
+	if (c == 'p')
+		return (ft_adrprt(va_arg(args, void *)));
+	if (c == 'd' || c == 'i')
+		return (ft_itoa_signd(va_arg(args, int), 10));
+	if (c == 'u')
+		return (ft_itoa_unsignd(va_arg(args, unsigned int), 10));
+	if (c == 'x')
+		return (ft_itoa_unsignd(va_arg(args, unsigned int), 16));
+	if (c == 'X')
+		return (ft_itoa_unsigndmajx(va_arg(args, unsigned int), 16));
+	return (ft_putchar('%'));
 }

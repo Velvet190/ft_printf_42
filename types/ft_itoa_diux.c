@@ -12,7 +12,6 @@
 
 #include "ft_printf.h"
 #include <stdlib.h>
-#include <unistd.h>
 
 static char	*ft_itoaa_signd(int value, char *str, int base)
 {
@@ -66,7 +65,6 @@ int	ft_itoa_signd(int n, int base)
 	char	*res;
 	int		i;
 
-	i = 0;
 	val = n;
 	len = 0;
 	if (val <= 0)
@@ -78,12 +76,9 @@ int	ft_itoa_signd(int n, int base)
 	}
 	res = malloc(len + 1);
 	if (!res)
-		return (0);
+		return (-1);
 	ft_itoaa_signd(n, res, base);
-	while (res[i])
-	{
-		write(1, &res[i++], 1);
-	}
+	i = ft_putnstr(res, (int)len);
 	free(res);
 	return (i);
 }
@@ -95,7 +90,6 @@ int	ft_itoa_unsignd(unsigned long int n, int base)
 	char				*res;
 	int					i;
 
-	i = 0;
 	val = n;
 	len = 0;
 	if (val <= 0)
@@ -107,12 +101,9 @@ int	ft_itoa_unsignd(unsigned long int n, int base)
 	}
 	res = malloc(len + 1);
 	if (!res)
-		return (0);
+		return (-1);
 	ft_itoaa_unsignd(n, res, base);
-	while (res[i])
-	{
-		write(1, &res[i++], 1);
-	}
+	i = ft_putnstr(res, (int)len);
 	free(res);
 	return (i);
 }

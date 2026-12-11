@@ -11,12 +11,12 @@
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-#include <unistd.h>
 
 int	bsc_print(const char *form, va_list args)
 {
 	int	i;
 	int	len;
+	int	ret;
 
 	i = 0;
 	len = 0;
@@ -25,14 +25,14 @@ int	bsc_print(const char *form, va_list args)
 		if (form[i] == '%')
 		{
 			i++;
-			len += arg_print(form[i], args);
-			i++;
+			ret = arg_print(form[i], args);
 		}
 		else
-		{
-			len += write(1, &form[i], 1);
-			i++;
-		}
+			ret = ft_putchar(form[i]);
+		if (ret == -1)
+			return (-1);
+		len += ret;
+		i++;
 	}
 	return (len);
 }

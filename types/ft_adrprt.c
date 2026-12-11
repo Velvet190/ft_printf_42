@@ -11,18 +11,19 @@
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-#include <unistd.h>
 
 int	ft_adrprt(void *adr)
 {
-	unsigned long int	len;
-	unsigned long int	nadr;
+	int	len;
+	int	ret;
 
-	nadr = (unsigned long int)adr;
-	len = 0;
 	if (!adr)
-		return (len += write(1, "(nil)", 5));
-	len += write(1, "0x", 2);
-	len += ft_itoa_unsignd(nadr, 16);
-	return (len);
+		return (ft_putnstr("(nil)", 5));
+	len = ft_putnstr("0x", 2);
+	if (len == -1)
+		return (-1);
+	ret = ft_itoa_unsignd((unsigned long int)adr, 16);
+	if (ret == -1)
+		return (-1);
+	return (len + ret);
 }

@@ -12,7 +12,6 @@
 
 #include "ft_printf.h"
 #include <stdlib.h>
-#include <unistd.h>
 
 static char	*ft_itoaa_unsigndmajx(unsigned long int value, char *str,
 		unsigned int base)
@@ -34,7 +33,7 @@ static char	*ft_itoaa_unsigndmajx(unsigned long int value, char *str,
 	return (str + 1);
 }
 
-static int	ft_strupper_write(char *str)
+static void	ft_strupper(char *str)
 {
 	int	i;
 
@@ -45,13 +44,6 @@ static int	ft_strupper_write(char *str)
 			str[i] = str[i] - 32;
 		i++;
 	}
-	i = 0;
-	while (str[i])
-	{
-		write(1, &str[i], 1);
-		i++;
-	}
-	return (i);
 }
 
 int	ft_itoa_unsigndmajx(unsigned long int n, int base)
@@ -61,7 +53,6 @@ int	ft_itoa_unsigndmajx(unsigned long int n, int base)
 	char			*res;
 	int				i;
 
-	i = 0;
 	val = n;
 	len = 0;
 	if (val <= 0)
@@ -73,9 +64,10 @@ int	ft_itoa_unsigndmajx(unsigned long int n, int base)
 	}
 	res = malloc(len + 1);
 	if (!res)
-		return (0);
+		return (-1);
 	ft_itoaa_unsigndmajx(n, res, base);
-	i = ft_strupper_write(res);
+	ft_strupper(res);
+	i = ft_putnstr(res, (int)len);
 	free(res);
 	return (i);
 }

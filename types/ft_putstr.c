@@ -13,27 +13,21 @@
 #include "ft_printf.h"
 #include <unistd.h>
 
+int	ft_putnstr(const char *s, int n)
+{
+	if (write(1, s, n) != n)
+		return (-1);
+	return (n);
+}
+
 int	ft_putstr(char *s)
 {
-	int		i;
-	char	*strnull;
+	int	i;
 
-	strnull = "(null)";
-	i = 0;
 	if (!s)
-	{
-		while (strnull[i])
-		{
-			if (ft_putchar(strnull[i]) == -1)
-				return (-1);
-			i++;
-		}
-		return (i);
-	}
+		return (ft_putnstr("(null)", 6));
+	i = 0;
 	while (s[i])
-	{
-		write(1, &s[i], 1);
 		i++;
-	}
-	return (i);
+	return (ft_putnstr(s, i));
 }

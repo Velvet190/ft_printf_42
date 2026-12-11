@@ -15,6 +15,7 @@
 
 # include <stdarg.h>
 
+int	ft_putnstr(const char *s, int n);
 int	ft_putstr(char *s);
 int	ft_putchar(char c);
 int	ft_itoa_unsignd(unsigned long int n, int base);
